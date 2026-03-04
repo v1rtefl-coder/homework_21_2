@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Контакты | Магазин</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <style>
+        .sidebar {
+            background-color: #000;
+            min-height: 100vh;
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+        }
+        .sidebar .nav-link {
+            color: #fff;
+            padding: 0.75rem 1rem;
+        }
+        .sidebar .nav-link:hover {
+            background-color: #333;
+            color: #fff;
+        }
+        .sidebar .nav-link.active {
+            background-color: #444;
+            font-weight: 500;
+        }
+        .user-menu-container {
+            margin-top: auto;
+            border-top: 1px solid #444;
+            padding-top: 0.5rem;
+        }
+        .user-toggle {
+            padding: 0.75rem 1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            color: #ccc;
+        }
+        .user-toggle:hover {
+            background-color: #333;
+        }
+        .user-dropdown {
+            padding-left: 1rem;
+            padding-right: 1rem;
+            padding-bottom: 0.5rem;
+            display: none;
+        }
+        .user-dropdown.show {
+            display: block;
+        }
+        .user-dropdown .dropdown-item {
+            color: #ccc;
+            padding: 0.5rem 1rem;
+            border-radius: 0.25rem;
+        }
+        .user-dropdown .dropdown-item:hover {
+            background-color: #333;
+            color: #fff;
+            cursor: pointer;
+        }
+        .content-card {
+            border: 1px solid #dee2e6;
+            border-radius: 0.25rem;
+            padding: 1.5rem;
+            background-color: #fff;
+        }
+        .rotate {
+            transform: rotate(180deg);
+            transition: transform 0.3s;
+        }
+        .page-title {
+            text-align: center;
+            margin-bottom: 2.5rem;
+            font-weight: 500;
+        }
+        .contact-description {
+            background-color: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 0.25rem;
+            height: 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Боковое меню (чёрный фон, белые буквы) -->
+            <div class="col-md-3 col-lg-2 p-0 sidebar">
+                <div class="p-3">
+                    <h4 class="text-white mb-4">Меню</h4>
+
+                    <nav class="nav flex-column">
+                        <a class="nav-link" href="index.html">
+                            <i class="bi bi-house-door me-2"></i> Главная
+                        </a>
+                        <a class="nav-link" href="catalog.html">
+                            <i class="bi bi-grid me-2"></i> Категории
+                        </a>
+                        <a class="nav-link" href="#">
+                            <i class="bi bi-bag me-2"></i> Заказы
+                        </a>
+                        <a class="nav-link active" href="contacts.html" aria-current="page">
+                            <i class="bi bi-envelope me-2"></i> Контакты
+                        </a>
+                    </nav>
+                </div>
+
+                <!-- Блок пользователя внизу -->
+                <div class="user-menu-container">
+                    <div class="user-toggle" onclick="toggleUserMenu()">
+                        <div>
+                            <i class="bi bi-person-circle me-2"></i>
+                            <span>Пользователь</span>
+                        </div>
+                        <i class="bi bi-chevron-up" id="chevronIcon"></i>
+                    </div>
+                    <div class="user-dropdown" id="userDropdown">
+                        <div class="dropdown-item">
+                            <i class="bi bi-person me-2"></i> Профиль
+                        </div>
+                        <div class="dropdown-item">
+                            <i class="bi bi-box-arrow-right me-2"></i> Выход
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Основной контент -->
+            <div class="col-md-9 col-lg-10 p-4">
+
+                <!-- Заголовок страницы по центру -->
+                <h1 class="page-title">Контакты</h1>
+
+                <div class="row">
+                    <!-- Форма обратной связи слева -->
+                    <div class="col-lg-6 mb-4">
+                        <div class="content-card">
+                            <h5 class="mb-4">Обратная связь</h5>
+                            <form>
+                                <div class="mb-3">
+                                    <label for="name" class="form-label">Имя</label>
+                                    <input type="text" class="form-control" id="name" placeholder="Введите ваше имя">
+                                </div>
+                                <div class="mb-3">
+                                    <label for="email" class="form-label">Пошта</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text">@</span>
+                                        <input type="email" class="form-control" id="email" placeholder="email@example.com">
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="message" class="form-label">Сообщение</label>
+                                    <textarea class="form-control" id="message" rows="5" placeholder="Введите ваше сообщение"></textarea>
+                                </div>
+                                <button type="submit" class="btn btn-primary w-100">Отправить</button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Описание справа -->
+                    <div class="col-lg-6 mb-4">
+                        <div class="contact-description">
+                            <h3 class="h5 mb-3">Наши контакты</h3>
+                            <p class="text-muted">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+                            <p class="text-muted">Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+                            <p class="text-secondary small mt-4">While these feedback styles cannot be styled with CSS, you can still customize the feedback text through JavaScript.</p>
+
+                            <!-- Дополнительная контактная информация -->
+                            <div class="mt-4 pt-3 border-top">
+                                <div class="d-flex align-items-center mb-2">
+                                    <i class="bi bi-geo-alt me-2"></i>
+                                    <span>г. Москва, ул. Примерная, д. 123</span>
+                                </div>
+                                <div class="d-flex align-items-center mb-2">
+                                    <i class="bi bi-telephone me-2"></i>
+                                    <span>+7 (999) 123-45-67</span>
+                                </div>
+                                <div class="d-flex align-items-center">
+                                    <i class="bi bi-envelope me-2"></i>
+                                    <span>info@shop.ru</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Скрипт для выпадающего меню пользователя -->
+    <script>
+        function toggleUserMenu() {
+            const dropdown = document.getElementById('userDropdown');
+            const chevron = document.getElementById('chevronIcon');
+            dropdown.classList.toggle('show');
+            chevron.classList.toggle('rotate');
+        }
+
+        document.addEventListener('click', function(event) {
+            const userMenu = document.querySelector('.user-menu-container');
+            const dropdown = document.getElementById('userDropdown');
+            const chevron = document.getElementById('chevronIcon');
+
+            if (!userMenu.contains(event.target) && dropdown.classList.contains('show')) {
+                dropdown.classList.remove('show');
+                chevron.classList.remove('rotate');
+            }
+        });
+    </script>
+</body>
+</html>

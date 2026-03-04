@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Меню | Магазин</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <style>
+        .sidebar {
+            background-color: #000;
+            min-height: 100vh;
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+        }
+        .sidebar .nav-link {
+            color: #fff;
+            padding: 0.75rem 1rem;
+        }
+        .sidebar .nav-link:hover {
+            background-color: #333;
+            color: #fff;
+        }
+        .sidebar .nav-link.active {
+            background-color: #444;
+            font-weight: 500;
+        }
+        .user-menu-container {
+            margin-top: auto;
+            border-top: 1px solid #444;
+            padding-top: 0.5rem;
+        }
+        .user-toggle {
+            padding: 0.75rem 1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            color: #ccc;
+        }
+        .user-toggle:hover {
+            background-color: #333;
+        }
+        .user-dropdown {
+            padding-left: 1rem;
+            padding-right: 1rem;
+            padding-bottom: 0.5rem;
+            display: none;
+        }
+        .user-dropdown.show {
+            display: block;
+        }
+        .user-dropdown .dropdown-item {
+            color: #ccc;
+            padding: 0.5rem 1rem;
+            border-radius: 0.25rem;
+        }
+        .user-dropdown .dropdown-item:hover {
+            background-color: #333;
+            color: #fff;
+            cursor: pointer;
+        }
+        .rotate {
+            transform: rotate(180deg);
+            transition: transform 0.3s;
+        }
+        .page-title {
+            text-align: center;
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+            font-size: 1.75rem;
+        }
+        .product-card {
+            border: 1px solid #dee2e6;
+            border-radius: 0.5rem;
+            padding: 0.75rem;
+            background-color: #fff;
+            height: 100%;
+        }
+        .product-title {
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+        .product-price {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: #000;
+        }
+        .product-features {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 0.75rem;
+            font-size: 0.7rem;
+            color: #6c757d;
+        }
+        .product-features li {
+            padding: 0.15rem 0;
+            line-height: 1.2;
+        }
+        .btn-buy {
+            width: 100%;
+            background-color: transparent;
+            border: 1px solid #0d6efd;
+            color: #0d6efd;
+            padding: 0.25rem;
+            border-radius: 0.25rem;
+            font-size: 0.8rem;
+            transition: all 0.2s;
+        }
+        .btn-buy:hover {
+            background-color: #0d6efd;
+            color: #fff;
+        }
+        .row.g-2 {
+            --bs-gutter-y: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Боковое меню (чёрный фон, белые буквы) -->
+            <div class="col-md-3 col-lg-2 p-0 sidebar">
+                <div class="p-3">
+                    <h4 class="text-white mb-4" style="font-size: 1.25rem;">Меню</h4>
+
+                    <nav class="nav flex-column">
+                        <a class="nav-link" href="index.html" style="padding: 0.5rem 0.75rem; font-size: 0.9rem;">
+                            <i class="bi bi-house-door me-2"></i> Главная
+                        </a>
+                        <a class="nav-link" href="catalog.html" style="padding: 0.5rem 0.75rem; font-size: 0.9rem;">
+                            <i class="bi bi-grid me-2"></i> Категории
+                        </a>
+                        <a class="nav-link active" href="menu.html" aria-current="page" style="padding: 0.5rem 0.75rem; font-size: 0.9rem;">
+                            <i class="bi bi-bag me-2"></i> Заказы
+                        </a>
+                        <a class="nav-link" href="contacts.html" style="padding: 0.5rem 0.75rem; font-size: 0.9rem;">
+                            <i class="bi bi-envelope me-2"></i> Контакты
+                        </a>
+                    </nav>
+                </div>
+
+                <!-- Блок пользователя внизу -->
+                <div class="user-menu-container">
+                    <div class="user-toggle" onclick="toggleUserMenu()" style="padding: 0.5rem 1rem; font-size: 0.9rem;">
+                        <div>
+                            <i class="bi bi-person-circle me-2"></i>
+                            <span>Пользователь</span>
+                        </div>
+                        <i class="bi bi-chevron-up" id="chevronIcon" style="font-size: 0.9rem;"></i>
+                    </div>
+                    <div class="user-dropdown" id="userDropdown">
+                        <div class="dropdown-item" style="padding: 0.35rem 1rem; font-size: 0.85rem;">
+                            <i class="bi bi-person me-2"></i> Профиль
+                        </div>
+                        <div class="dropdown-item" style="padding: 0.35rem 1rem; font-size: 0.85rem;">
+                            <i class="bi bi-box-arrow-right me-2"></i> Выход
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Основной контент: 6 товаров -->
+            <div class="col-md-9 col-lg-10 p-3">
+
+                <!-- Заголовок страницы по центру -->
+                <h1 class="page-title">Меню</h1>
+
+                <!-- Сетка товаров: 3 в ряд, 2 ряда = 6 товаров, уменьшенные отступы -->
+                <div class="row g-2">
+                    <!-- Товар 1 -->
+                    <div class="col-md-4">
+                        <div class="product-card">
+                            <h3 class="product-title">Товар 1</h3>
+                            <div class="product-price">$100</div>
+                            <ul class="product-features">
+                                <li>10 users included</li>
+                                <li>2 GB storage</li>
+                                <li>Email support</li>
+                                <li>Help center</li>
+                            </ul>
+                            <button class="btn-buy">Купить</button>
+                        </div>
+                    </div>
+
+                    <!-- Товар 2 -->
+                    <div class="col-md-4">
+                        <div class="product-card">
+                            <h3 class="product-title">Товар 2</h3>
+                            <div class="product-price">$150</div>
+                            <ul class="product-features">
+                                <li>20 users included</li>
+                                <li>5 GB storage</li>
+                                <li>Email support</li>
+                                <li>Help center</li>
+                            </ul>
+                            <button class="btn-buy">Купить</button>
+                        </div>
+                    </div>
+
+                    <!-- Товар 3 -->
+                    <div class="col-md-4">
+                        <div class="product-card">
+                            <h3 class="product-title">Товар 3</h3>
+                            <div class="product-price">$200</div>
+                            <ul class="product-features">
+                                <li>30 users included</li>
+                                <li>10 GB storage</li>
+                                <li>Email support</li>
+                                <li>Help center</li>
+                            </ul>
+                            <button class="btn-buy">Купить</button>
+                        </div>
+                    </div>
+
+                    <!-- Товар 4 -->
+                    <div class="col-md-4">
+                        <div class="product-card">
+                            <h3 class="product-title">Товар 4</h3>
+                            <div class="product-price">$120</div>
+                            <ul class="product-features">
+                                <li>15 users included</li>
+                                <li>3 GB storage</li>
+                                <li>Email support</li>
+                                <li>Help center</li>
+                            </ul>
+                            <button class="btn-buy">Купить</button>
+                        </div>
+                    </div>
+
+                    <!-- Товар 5 -->
+                    <div class="col-md-4">
+                        <div class="product-card">
+                            <h3 class="product-title">Товар 5</h3>
+                            <div class="product-price">$180</div>
+                            <ul class="product-features">
+                                <li>25 users included</li>
+                                <li>8 GB storage</li>
+                                <li>Email support</li>
+                                <li>Help center</li>
+                            </ul>
+                            <button class="btn-buy">Купить</button>
+                        </div>
+                    </div>
+
+                    <!-- Товар 6 -->
+                    <div class="col-md-4">
+                        <div class="product-card">
+                            <h3 class="product-title">Товар 6</h3>
+                            <div class="product-price">$250</div>
+                            <ul class="product-features">
+                                <li>50 users included</li>
+                                <li>20 GB storage</li>
+                                <li>Email support</li>
+                                <li>Help center</li>
+                            </ul>
+                            <button class="btn-buy">Купить</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Скрипт для выпадающего меню пользователя -->
+    <script>
+        function toggleUserMenu() {
+            const dropdown = document.getElementById('userDropdown');
+            const chevron = document.getElementById('chevronIcon');
+            dropdown.classList.toggle('show');
+            chevron.classList.toggle('rotate');
+        }
+
+        document.addEventListener('click', function(event) {
+            const userMenu = document.querySelector('.user-menu-container');
+            const dropdown = document.getElementById('userDropdown');
+            const chevron = document.getElementById('chevronIcon');
+
+            if (!userMenu.contains(event.target) && dropdown.classList.contains('show')) {
+                dropdown.classList.remove('show');
+                chevron.classList.remove('rotate');
+            }
+        });
+    </script>
+</body>
+</html>

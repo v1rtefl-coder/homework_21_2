@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Каталог | Магазин</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <style>
+        .sidebar {
+            background-color: #000;
+            min-height: 100vh;
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+        }
+        .sidebar .nav-link {
+            color: #fff;
+            padding: 0.75rem 1rem;
+        }
+        .sidebar .nav-link:hover {
+            background-color: #333;
+            color: #fff;
+        }
+        .sidebar .nav-link.active {
+            background-color: #444;
+            font-weight: 500;
+        }
+        .user-menu-container {
+            margin-top: auto;
+            border-top: 1px solid #444;
+            padding-top: 0.5rem;
+        }
+        .user-toggle {
+            padding: 0.75rem 1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            color: #ccc;
+        }
+        .user-toggle:hover {
+            background-color: #333;
+        }
+        .user-dropdown {
+            padding-left: 1rem;
+            padding-right: 1rem;
+            padding-bottom: 0.5rem;
+            display: none;
+        }
+        .user-dropdown.show {
+            display: block;
+        }
+        .user-dropdown .dropdown-item {
+            color: #ccc;
+            padding: 0.5rem 1rem;
+            border-radius: 0.25rem;
+        }
+        .user-dropdown .dropdown-item:hover {
+            background-color: #333;
+            color: #fff;
+            cursor: pointer;
+        }
+        .thumbnail-placeholder {
+            height: 140px;
+            background-color: #e9ecef;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #6c757d;
+            font-size: 1rem;
+        }
+        .rotate {
+            transform: rotate(180deg);
+            transition: transform 0.3s;
+        }
+        .page-title {
+            text-align: center;
+            margin-bottom: 2rem;
+            font-weight: 500;
+        }
+        .catalog-card {
+            max-width: 100%;
+            margin: 0 auto;
+        }
+        .card-text {
+            font-size: 0.9rem;
+            margin-bottom: 0.75rem;
+        }
+        .btn-group .btn {
+            padding: 0.2rem 0.5rem;
+            font-size: 0.8rem;
+        }
+        .text-muted.small {
+            font-size: 0.8rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Боковое меню (чёрный фон, белые буквы) -->
+            <div class="col-md-3 col-lg-2 p-0 sidebar">
+                <div class="p-3">
+                    <h4 class="text-white mb-4">Меню</h4>
+
+                    <nav class="nav flex-column">
+                        <a class="nav-link" href="index.html">
+                            <i class="bi bi-house-door me-2"></i> Главная
+                        </a>
+                        <a class="nav-link active" href="catalog.html" aria-current="page">
+                            <i class="bi bi-grid me-2"></i> Категории
+                        </a>
+                        <a class="nav-link" href="#">
+                            <i class="bi bi-bag me-2"></i> Заказы
+                        </a>
+                        <a class="nav-link" href="contacts.html">
+                            <i class="bi bi-envelope me-2"></i> Контакты
+                        </a>
+                    </nav>
+                </div>
+
+                <!-- Блок пользователя внизу -->
+                <div class="user-menu-container">
+                    <div class="user-toggle" onclick="toggleUserMenu()">
+                        <div>
+                            <i class="bi bi-person-circle me-2"></i>
+                            <span>Пользователь</span>
+                        </div>
+                        <i class="bi bi-chevron-up" id="chevronIcon"></i>
+                    </div>
+                    <div class="user-dropdown" id="userDropdown">
+                        <div class="dropdown-item">
+                            <i class="bi bi-person me-2"></i> Профиль
+                        </div>
+                        <div class="dropdown-item">
+                            <i class="bi bi-box-arrow-right me-2"></i> Выход
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Основной контент -->
+            <div class="col-md-9 col-lg-10 p-4">
+
+                <!-- Заголовок страницы по центру -->
+                <h1 class="page-title">Каталог</h1>
+
+                <!-- Карточки товаров: 2 в ряд, уменьшенного размера -->
+                <div class="row g-3 justify-content-center">
+                    <!-- Карточка 1 (верхний ряд, слева) -->
+                    <div class="col-md-5 col-lg-4">
+                        <div class="card h-100 shadow-sm catalog-card">
+                            <div class="thumbnail-placeholder">
+                                Thumbnail
+                            </div>
+                            <div class="card-body p-3">
+                                <p class="card-text">This is a wider card with supporting text below as a natural lead-in to additional content.</p>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div class="btn-group">
+                                        <button class="btn btn-sm btn-outline-secondary">View</button>
+                                        <button class="btn btn-sm btn-outline-secondary">Edit</button>
+                                    </div>
+                                    <small class="text-muted">9 mins</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Карточка 2 (верхний ряд, справа) -->
+                    <div class="col-md-5 col-lg-4">
+                        <div class="card h-100 shadow-sm catalog-card">
+                            <div class="thumbnail-placeholder">
+                                Thumbnail
+                            </div>
+                            <div class="card-body p-3">
+                                <p class="card-text">This is a wider card with supporting text below as a natural lead-in to additional content.</p>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div class="btn-group">
+                                        <button class="btn btn-sm btn-outline-secondary">View</button>
+                                        <button class="btn btn-sm btn-outline-secondary">Edit</button>
+                                    </div>
+                                    <small class="text-muted">9 mins</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Карточка 3 (нижний ряд, слева) -->
+                    <div class="col-md-5 col-lg-4">
+                        <div class="card h-100 shadow-sm catalog-card">
+                            <div class="thumbnail-placeholder">
+                                Thumbnail
+                            </div>
+                            <div class="card-body p-3">
+                                <p class="card-text">This is a wider card with supporting text below as a natural lead-in to additional content.</p>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div class="btn-group">
+                                        <button class="btn btn-sm btn-outline-secondary">View</button>
+                                        <button class="btn btn-sm btn-outline-secondary">Edit</button>
+                                    </div>
+                                    <small class="text-muted">9 mins</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Карточка 4 (нижний ряд, справа) -->
+                    <div class="col-md-5 col-lg-4">
+                        <div class="card h-100 shadow-sm catalog-card">
+                            <div class="thumbnail-placeholder">
+                                Thumbnail
+                            </div>
+                            <div class="card-body p-3">
+                                <p class="card-text">This is a wider card with supporting text below as a natural lead-in to additional content.</p>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div class="btn-group">
+                                        <button class="btn btn-sm btn-outline-secondary">View</button>
+                                        <button class="btn btn-sm btn-outline-secondary">Edit</button>
+                                    </div>
+                                    <small class="text-muted">9 mins</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Скрипт для выпадающего меню пользователя -->
+    <script>
+        function toggleUserMenu() {
+            const dropdown = document.getElementById('userDropdown');
+            const chevron = document.getElementById('chevronIcon');
+            dropdown.classList.toggle('show');
+            chevron.classList.toggle('rotate');
+        }
+
+        document.addEventListener('click', function(event) {
+            const userMenu = document.querySelector('.user-menu-container');
+            const dropdown = document.getElementById('userDropdown');
+            const chevron = document.getElementById('chevronIcon');
+
+            if (!userMenu.contains(event.target) && dropdown.classList.contains('show')) {
+                dropdown.classList.remove('show');
+                chevron.classList.remove('rotate');
+            }
+        });
+    </script>
+</body>
+</html>
